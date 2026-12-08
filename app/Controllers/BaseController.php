@@ -55,4 +55,42 @@ abstract class BaseController extends Controller
 
         // E.g.: $this->session = service('session');
     }
+
+    /**
+     * Ejecuta $accion dentro de una transacción. Si devuelve true se confirma (commit);
+     * si devuelve false o lanza una excepción, se deshace todo (rollback).
+     */
+    protected function enTransaccion(callable $accion): bool
+    {
+        $db = \Config\Database::connect();
+        $db->transBegin();
+
+        try {
+            if (!$accion() || $db->transStatus() === false) {
+                $db->transRollback();
+                return false;
+            }
+
+            $db->transCommit();
+            return true;
+        } catch (\Throwable $e) {
+            $db->transRollback();
+            log_message('error', $e->getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Convierte el campo de fecha de cada fila a dd/mm/aaaa hh:mm.
+     */
+    protected function formatearFechas(array $filas, string $campo): array
+    {
+        foreach ($filas as $i => $fila) {
+            $filas[$i][$campo] = !empty($fila[$campo])
+                ? date('d/m/Y H:i', strtotime($fila[$campo]))
+                : '';
+        }
+
+        return $filas;
+    }
 }

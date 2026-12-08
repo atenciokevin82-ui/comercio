@@ -1,26 +1,30 @@
 <?php
+
 namespace App\Controllers;
 
 use App\Models\CategoriasModel;
 use App\Models\ProductosModel;
 
-class Categorias extends BaseController {
-
+class Categorias extends BaseController
+{
     protected $categorias;
     protected $productos;
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->categorias = new CategoriasModel();
         $this->productos = new ProductosModel();
     }
 
     // Lee y normaliza la denominación del POST (minúscula, sin espacios de más)
-    private function leerDenominacion(): string {
+    private function leerDenominacion(): string
+    {
         return mb_strtolower(trim((string) $this->request->getPost('denominacion')));
     }
 
     // Devuelve el mensaje de error, o null si la denominación es válida
-    private function validarDenominacion(string $denominacion): ?string {
+    private function validarDenominacion(string $denominacion): ?string
+    {
         if ($denominacion === '') {
             return 'Ingresá una denominación';
         }
@@ -30,29 +34,24 @@ class Categorias extends BaseController {
         return null;
     }
 
-    // Convierte el campo de fecha de cada fila a dd/mm/aaaa hh:mm
-    private function formatearFechas(array $filas, string $campo): array {
-        foreach ($filas as $i => $fila) {
-            $filas[$i][$campo] = $fila[$campo] ? date('d/m/Y H:i', strtotime($fila[$campo])) : '';
-        }
-        return $filas;
-    }
-
     // ---------- Pantallas ----------
 
-    public function index() {
+    public function index()
+    {
         echo view('header', ['titulo' => 'Categorías']);
         echo view('categorias/listado');
         echo view('footer');
     }
 
-    public function nuevo() {
+    public function nuevo()
+    {
         echo view('header', ['titulo' => 'Nueva categoría']);
         echo view('categorias/nuevo');
         echo view('footer');
     }
 
-    public function editar($id) {
+    public function editar($id)
+    {
         $categoria = $this->categorias->find($id);
         if (empty($categoria)) {
             return redirect()->to(base_url('categorias'));
@@ -62,7 +61,8 @@ class Categorias extends BaseController {
         echo view('footer');
     }
 
-    public function papelera() {
+    public function papelera()
+    {
         echo view('header', ['titulo' => 'Categorías borradas']);
         echo view('categorias/papelera');
         echo view('footer');
@@ -70,7 +70,8 @@ class Categorias extends BaseController {
 
     // ---------- AJAX (responden JSON) ----------
 
-    public function insertar() {
+    public function insertar()
+    {
         $denominacion = $this->leerDenominacion();
         $error = $this->validarDenominacion($denominacion);
         if ($error) {
@@ -92,7 +93,8 @@ class Categorias extends BaseController {
         return $this->response->setJSON(['exito' => true, 'id' => $id, 'mensaje' => 'Categoría guardada con éxito']);
     }
 
-    public function actualizar($id) {
+    public function actualizar($id)
+    {
         if (empty($this->categorias->find($id))) {
             return $this->response->setJSON(['exito' => false, 'mensaje' => 'La categoría no existe']);
         }
@@ -117,7 +119,8 @@ class Categorias extends BaseController {
         return $this->response->setJSON(['exito' => true, 'id' => $id, 'mensaje' => 'Categoría actualizada con éxito']);
     }
 
-    public function borrar($id) {
+    public function borrar($id)
+    {
         if (empty($this->categorias->find($id))) {
             return $this->response->setJSON(['exito' => false, 'mensaje' => 'La categoría no existe']);
         }
@@ -129,7 +132,8 @@ class Categorias extends BaseController {
         return $this->response->setJSON(['exito' => true, 'mensaje' => 'Categoría eliminada correctamente']);
     }
 
-    public function recuperacion($id) {
+    public function recuperacion($id)
+    {
         $categoria = $this->categorias->withDeleted()->find($id);
         if (empty($categoria)) {
             return $this->response->setJSON(['exito' => false, 'mensaje' => 'La categoría no existe']);
@@ -144,12 +148,14 @@ class Categorias extends BaseController {
 
     // ---------- API de datos para las tablas ----------
 
-    public function api_categorias() {
+    public function api_categorias()
+    {
         $filas = $this->categorias->select('id, denominacion, fecha_alta')->orderBy('id', 'DESC')->findAll();
         return $this->response->setJSON(['categorias' => $this->formatearFechas($filas, 'fecha_alta')]);
     }
 
-    public function api_categorias_borradas() {
+    public function api_categorias_borradas()
+    {
         $filas = $this->categorias->select('id, denominacion, fecha_baja')->onlyDeleted()->orderBy('id', 'DESC')->findAll();
         return $this->response->setJSON(['categorias' => $this->formatearFechas($filas, 'fecha_baja')]);
     }
