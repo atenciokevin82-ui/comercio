@@ -17,7 +17,8 @@ $seg2 = $segmentos[1] ?? '';
     <link href="<?= base_url('vendor/archivos_locales/bootstrap-5.3.9-dist/css/bootstrap.min.css') ?>" rel="stylesheet">
     <link href="<?= base_url('vendor/archivos_locales/bootstrap-icons-1.13.1/bootstrap-icons.min.css') ?>" rel="stylesheet">
     <link href="<?= base_url('vendor/css/cssproyecto/datatable-buttons.css') ?>" rel="stylesheet">
-    <link href="<?= base_url('vendor/css/cssproyecto/toatscss.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/toast.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/login.css') ?>" rel="stylesheet">
 </head>
 <body id="page-top" class="<?= $logueado ? '' : 'bg-gradient-primary' ?>">
 

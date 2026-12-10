@@ -1,17 +1,16 @@
-.divider:after,
-.divider:before {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #eee;
+/* Fondo salmon en toda la pantalla */
+body.bg-gradient-primary {
+    background: #e4785e;
 }
 
-.h-custom {
-  height: calc(100% - 73px);
+/* Imagen mas chica */
+.login-imagen {
+    width: 100%;
+    max-height: 100vh;
+    object-fit: contain;
 }
 
-@media (max-width: 450px) {
-  .h-custom {
-    height: 100%;
-  }
+.login-card {
+    max-width: 450px;
+    border-radius: 1rem;
 }

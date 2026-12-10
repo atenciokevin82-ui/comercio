@@ -1,0 +1,39 @@
+#toats {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+    width: max-content;
+    max-width: 320px;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #333;
+    background: #fff;
+    border-left: 6px solid #4e73df;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(30px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+#toats.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+#toats.success {
+    border-left-color: #1cc88a;
+}
+
+#toats.error {
+    border-left-color: #e74a3b;
+}
+
+#toats.warning {
+    border-left-color: #f6c23e;
+}

@@ -14,9 +14,9 @@ class Login extends BaseController {
         if (session()->has('id')) {
             return redirect()->to(base_url('categorias'));
         }
-        echo view('header', ['titulo' => 'Ingreso']);   // antes: logueo/header
-        echo view('logueo/registro');                   // el formulario (paso 2)
-        echo view('footer');                            // antes: logueo/footer
+        echo view('header', ['titulo' => 'Ingreso']);   
+        echo view('logueo/registro');                   // el formulari
+        echo view('footer');                            
     }
 
     // AJAX: valida credenciales y responde JSON
