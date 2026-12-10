@@ -49,8 +49,6 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('movimientos/api', 'Movimientos::api_movimientos');
 
     // Reportes
-    $routes->get('reportes/ventas-por-dia', 'Reportes::ventasPorDia');
-    $routes->get('reportes/api-ventas-por-dia', 'Reportes::api_ventasPorDia');
     $routes->get('reportes/stock-bajo', 'Reportes::stockBajo');
     $routes->get('reportes/api-stock-bajo', 'Reportes::api_stockBajo');
 });

@@ -1,0 +1,10 @@
+/* Barra lateral */
+#accordionSidebar {
+    background-color: #e4785e;
+    background-image: none; 
+}
+/* Texto e íconos de la barra lateral en blanco pleno */
+#accordionSidebar .nav-item .nav-link,
+#accordionSidebar .nav-item .nav-link i {
+    color: #fff;
+}

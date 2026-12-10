@@ -19,6 +19,7 @@ $seg2 = $segmentos[1] ?? '';
     <link href="<?= base_url('assets/css/datatable-buttons.css') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/toast.css') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/login.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/barralateral.css') ?>" rel="stylesheet">
 </head>
 <body id="page-top" class="<?= $logueado ? '' : 'bg-gradient-primary' ?>">
 
@@ -56,7 +57,7 @@ $seg2 = $segmentos[1] ?? '';
 
         <hr class="sidebar-divider">
         <div class="sidebar-heading">Reportes</div>
-        
+
         <li class="nav-item <?= ($seg1 === 'reportes' && $seg2 === 'stock-bajo') ? 'active' : '' ?>">
             <a class="nav-link" href="<?= base_url('reportes/stock-bajo') ?>">
                 <i class="fas fa-fw fa-exclamation-triangle"></i><span>Stock bajo</span>
