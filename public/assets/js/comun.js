@@ -53,9 +53,6 @@ function pintarTabla(selector, bodySelector, filasHtml, botonesExtra = [], orden
                 buttons: [
                     {extend: 'excelHtml5', text: 'Excel', titleAttr: 'Formato Excel'},
                     {extend: 'pdfHtml5', text: 'PDF', titleAttr: 'Formato PDF'},
-                    {extend: 'copyHtml5', text: 'Copiar', titleAttr: 'Formato texto plano'},
-                    {extend: 'csvHtml5', text: 'CSV', titleAttr: 'Formato planilla'},
-                    {extend: 'print', text: 'Imprimir <i class="bi bi-printer-fill"></i>', titleAttr: 'Imprimir tabla'},
                     ...botonesExtra
                 ]
             }

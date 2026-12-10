@@ -1,8 +1,8 @@
 <?php
 $logueado = session()->has('id');                  // hay sesión iniciada
-$uri  = service('request')->getUri();              // para marcar la opción activa del menú
-$seg1 = $uri->getSegment(1);
-$seg2 = $uri->getSegment(2);
+$segmentos = service('request')->getUri()->getSegments();   // arreglo con los segmentos de la URL (vacío en la raíz)
+$seg1 = $segmentos[0] ?? '';                                // para marcar la opción activa del menú
+$seg2 = $segmentos[1] ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -28,7 +28,7 @@ $seg2 = $uri->getSegment(2);
     <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
         <a class="sidebar-brand d-flex align-items-center justify-content-center" href="<?= base_url() ?>">
             <div class="sidebar-brand-icon"><i class="fas fa-store"></i></div>
-            <div class="sidebar-brand-text mx-3">Mi Comercio</div>
+            <div class="sidebar-brand-text mx-3">Comercio</div>
         </a>
         <hr class="sidebar-divider my-0">
 

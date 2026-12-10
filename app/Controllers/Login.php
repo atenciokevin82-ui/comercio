@@ -10,7 +10,7 @@ class Login extends BaseController {
     }
 
     public function index() {
-        // Si ya hay sesión, no tiene sentido mostrar el login
+        // Si ya hay sesión
         if (session()->has('id')) {
             return redirect()->to(base_url('categorias'));
         }
