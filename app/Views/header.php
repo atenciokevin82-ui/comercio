@@ -16,7 +16,7 @@ $seg2 = $segmentos[1] ?? '';
     <link href="<?= base_url('vendor/archivos_locales/DataTables/datatables.min.css') ?>" rel="stylesheet">
     <link href="<?= base_url('vendor/archivos_locales/bootstrap-5.3.9-dist/css/bootstrap.min.css') ?>" rel="stylesheet">
     <link href="<?= base_url('vendor/archivos_locales/bootstrap-icons-1.13.1/bootstrap-icons.min.css') ?>" rel="stylesheet">
-    <link href="<?= base_url('vendor/css/cssproyecto/datatable-buttons.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/datatable-buttons.css') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/toast.css') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/login.css') ?>" rel="stylesheet">
 </head>
@@ -56,11 +56,7 @@ $seg2 = $segmentos[1] ?? '';
 
         <hr class="sidebar-divider">
         <div class="sidebar-heading">Reportes</div>
-        <li class="nav-item <?= ($seg1 === 'reportes' && $seg2 === 'ventas-por-dia') ? 'active' : '' ?>">
-            <a class="nav-link" href="<?= base_url('reportes/ventas-por-dia') ?>">
-                <i class="fas fa-fw fa-chart-line"></i><span>Ventas por día</span>
-            </a>
-        </li>
+        
         <li class="nav-item <?= ($seg1 === 'reportes' && $seg2 === 'stock-bajo') ? 'active' : '' ?>">
             <a class="nav-link" href="<?= base_url('reportes/stock-bajo') ?>">
                 <i class="fas fa-fw fa-exclamation-triangle"></i><span>Stock bajo</span>

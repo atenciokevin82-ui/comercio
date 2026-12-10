@@ -1,7 +1,7 @@
 <?php $p = $producto ?? []; ?>
 <?php if (empty($categorias)): ?>
     <div class="alert alert-warning">
-        Todavía no hay categorías. <a href="<?= base_url('categorias/nuevo') ?>">Creá una primero</a>.
+        Todavía no hay categorías. <a href="<?= base_url('categorias/nuevo') ?>">Crea una primero</a>.
     </div>
 <?php endif; ?>
 <div class="row">
@@ -9,7 +9,7 @@
         <label for="codigo_barras" class="form-label fw-bold">Código de barras</label>
         <input class="form-control" type="text" id="codigo_barras" name="codigo_barras" maxlength="30"
                value="<?= esc($p['codigo_barras'] ?? '', 'attr') ?>" required autofocus>
-        <small class="text-muted">Escaneá el código o escribilo.</small>
+        <small class="text-muted">Escanea el código o escribelo.</small>
     </div>
     <div class="col-md-6 mb-3">
         <label for="denominacion" class="form-label fw-bold">Denominación</label>
@@ -19,7 +19,7 @@
     <div class="col-md-6 mb-3">
         <label for="id_categoria" class="form-label fw-bold">Categoría</label>
         <select class="form-select" id="id_categoria" name="id_categoria" required>
-            <option value="">Elegí una categoría</option>
+            <option value="">Elige una categoría</option>
             <?php foreach ($categorias as $c): ?>
                 <option value="<?= esc($c['id'], 'attr') ?>" <?= ($p['id_categoria'] ?? '') == $c['id'] ? 'selected' : '' ?>>
                     <?= esc($c['denominacion']) ?>

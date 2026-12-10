@@ -12,11 +12,11 @@ class Login extends BaseController {
     public function index() {
         // Si ya hay sesión
         if (session()->has('id')) {
-            return redirect()->to(base_url('categorias'));
+            return redirect()->to(base_url('ventas'));
         }
-        echo view('header', ['titulo' => 'Ingreso']);   
-        echo view('logueo/registro');                   // el formulari
-        echo view('footer');                            
+        echo view('header', ['titulo' => 'Ingreso']);
+        echo view('logueo/registro');                   // el formulario
+        echo view('footer');
     }
 
     // AJAX: valida credenciales y responde JSON
@@ -43,7 +43,7 @@ class Login extends BaseController {
         return $this->response->setJSON([
             'exito' => true,
             'mensaje' => 'Bienvenido',
-            'redirigir' => base_url('categorias')
+            'redirigir' => base_url('ventas')
         ]);
     }
 
