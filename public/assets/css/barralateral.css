@@ -8,3 +8,22 @@
 #accordionSidebar .nav-item .nav-link i {
     color: #fff;
 }
+/* Tamaño del texto de las opciones */
+#accordionSidebar .nav-item .nav-link span {
+    font-size: 1rem;
+}
+
+/* Tamaño de los íconos */
+#accordionSidebar .nav-item .nav-link i {
+    font-size: 1.05rem;
+}
+
+/* Título "Reportes" */
+#accordionSidebar .sidebar-heading {
+    font-size: .75rem;
+}
+
+/* Nombre "Comercio" arriba */
+#accordionSidebar .sidebar-brand-text {
+    font-size: 1.1rem;
+}

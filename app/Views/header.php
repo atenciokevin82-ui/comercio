@@ -54,6 +54,11 @@ $seg2 = $segmentos[1] ?? '';
                 <i class="fas fa-fw fa-exchange-alt"></i><span>Movimientos de stock</span>
             </a>
         </li>
+        <li class="nav-item <?= $seg1 === 'usuarios' ? 'active' : '' ?>">
+            <a class="nav-link" href="<?= base_url('usuarios/nuevo') ?>">
+                <i class="fas fa-fw fa-user-plus"></i><span>Nuevo usuario</span>
+            </a>
+        </li>
 
         <hr class="sidebar-divider">
         <div class="sidebar-heading">Reportes</div>

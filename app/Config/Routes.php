@@ -14,7 +14,11 @@ $routes->get('login/salir', 'Login::salir');
 // Protegidas por sesión
 $routes->group('', ['filter' => 'auth'], static function ($routes) {
 
-    // Categorías (molde: Etiquetas)
+    //usuarios
+    $routes->get('usuarios/nuevo', 'Usuarios::nuevo');
+    $routes->post('usuarios/insertar', 'Usuarios::insertar');
+   
+    // Categorías 
     $routes->get('categorias', 'Categorias::index');
     $routes->get('categorias/nuevo', 'Categorias::nuevo');
     $routes->post('categorias/insertar', 'Categorias::insertar');

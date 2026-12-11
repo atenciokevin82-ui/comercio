@@ -12,7 +12,7 @@
                         <label for="codigoProducto" class="form-label fw-bold">Código del producto</label>
                         <div class="input-group">
                             <input type="text" class="form-control form-control-lg" id="codigoProducto" maxlength="30"
-                                   placeholder="Escaneá o escribí el código y presioná Enter" autofocus>
+                                   placeholder="Escanea o escriebe el código" autofocus>
                             <button class="btn btn-primary" type="submit"><i class="bi bi-plus-lg"></i> Agregar</button>
                         </div>
                     </form>

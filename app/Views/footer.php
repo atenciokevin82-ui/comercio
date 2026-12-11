@@ -1,9 +1,9 @@
 <?php $logueado = session()->has('id'); ?>
 <?php if ($logueado): ?>
-            </div> <!-- cierra container-fluid -->
-        </div> <!-- cierra #content -->
-    </div> <!-- cierra #content-wrapper -->
-</div> <!-- cierra #wrapper -->
+            </div> 
+        </div> 
+    </div> 
+</div>
 
 <a class="scroll-to-top rounded" href="#page-top"><i class="fas fa-angle-up"></i></a>
 
@@ -24,8 +24,6 @@
 </div>
 <?php endif; ?>
 
-<!-- Mismo orden de carga que en el coloquio: SB Admin necesita jQuery + Bootstrap 4,
-     y Bootstrap 5 va al final para que window.bootstrap sea el 5 (lo usa mi JS) -->
 <script src="<?= base_url('vendor/js/jquery.min.js') ?>"></script>
 <script src="<?= base_url('vendor/js/bootstrap.bundle.min.js') ?>"></script>
 <script src="<?= base_url('vendor/js/jquery.easing.min.js') ?>"></script>
@@ -37,9 +35,8 @@
 
 <?php
 // Scripts propios: comun.js siempre primero; los demás se cargan solo si el archivo existe,
-// así no hace falta tenerlos todos creados desde el principio. ?v= evita el caché al editarlos.
 $scriptsPropios = ['comun.js', 'contrasenia.js', 'login.js', 'categorias.js',
-                   'productos.js', 'ventas.js', 'movimientos.js', 'reportes.js'];
+                   'productos.js', 'ventas.js', 'movimientos.js', 'reportes.js','usuarios.js'];
 foreach ($scriptsPropios as $archivo):
     $ruta = FCPATH . 'assets/js/' . $archivo;
     if (is_file($ruta)): ?>
