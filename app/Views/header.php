@@ -34,9 +34,9 @@ $seg2 = $segmentos[1] ?? '';
         </a>
         <hr class="sidebar-divider my-0">
 
-        <li class="nav-item <?= $seg1 === 'ventas' ? 'active' : '' ?>">
-            <a class="nav-link" href="<?= base_url('ventas') ?>">
-                <i class="fas fa-fw fa-cash-register"></i><span>Venta</span>
+        <li class="nav-item <?= $seg1 === 'categorias' ? 'active' : '' ?>">
+            <a class="nav-link" href="<?= base_url('categorias') ?>">
+                <i class="fas fa-fw fa-tags"></i><span>Categorías</span>
             </a>
         </li>
         <li class="nav-item <?= $seg1 === 'productos' ? 'active' : '' ?>">
@@ -44,9 +44,9 @@ $seg2 = $segmentos[1] ?? '';
                 <i class="fas fa-fw fa-box"></i><span>Productos</span>
             </a>
         </li>
-        <li class="nav-item <?= $seg1 === 'categorias' ? 'active' : '' ?>">
-            <a class="nav-link" href="<?= base_url('categorias') ?>">
-                <i class="fas fa-fw fa-tags"></i><span>Categorías</span>
+        <li class="nav-item <?= $seg1 === 'ventas' ? 'active' : '' ?>">
+            <a class="nav-link" href="<?= base_url('ventas') ?>">
+                <i class="fas fa-fw fa-cash-register"></i><span>Venta</span>
             </a>
         </li>
         <li class="nav-item <?= $seg1 === 'movimientos' ? 'active' : '' ?>">
