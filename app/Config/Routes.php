@@ -42,7 +42,6 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->post('productos/recuperacion/(:num)', 'Productos::recuperacion/$1');
     $routes->get('productos/api', 'Productos::api_productos');
     $routes->get('productos/api2', 'Productos::api_productos_borrados');
-    $routes->post('productos/registrar-venta/(:num)', 'Productos::registrarVenta/$1');
 
     // Historial de movimientos de stock
     $routes->get('movimientos', 'Movimientos::index');

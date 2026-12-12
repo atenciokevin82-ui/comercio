@@ -114,7 +114,7 @@ Desde el menú **Nuevo usuario** se pueden crear usuarios propios (solo alta: no
 
 Parte del código fue desarrollada con asistencia de IA (Claude, de Anthropic). Los bloques generados con asistencia están indicados con comentarios `[IA]` en el código.
 
-- Conversación con la IA: https://claude.ai/share/7195215f-5883-4a29-8f99-c17195b15e10
+- Conversación con la IA:https://claude.ai/share/fa64c4c1-1958-4fe7-bc49-8f9ac77488b3
 
 ## Licencia
 

@@ -188,41 +188,6 @@ class Productos extends BaseController {
         return $this->response->setJSON(['exito' => true, 'mensaje' => 'Stock actualizado']);
     }
 
-    // Registra una venta (salida de stock) de un producto: descuenta el stock y deja el movimiento con el precio del momento
-    public function registrarVenta($id) {
-        $cantidad = filter_var($this->request->getPost('cantidad'), FILTER_VALIDATE_INT,
-            ['options' => ['min_range' => 1, 'max_range' => 9999]]);
-        if ($cantidad === false) {
-            return $this->response->setJSON(['exito' => false, 'mensaje' => 'La cantidad debe ser un entero entre 1 y 9999']);
-        }
-
-        $mensaje = null;
-        $ok = $this->enTransaccion(function () use ($id, $cantidad, &$mensaje) {
-            // FOR UPDATE bloquea la fila: dos ventas simultáneas del mismo producto se hacen una después de la otra
-            $fila = \Config\Database::connect()
-                ->query('SELECT stock, precio FROM productos WHERE id = ? AND fecha_baja IS NULL FOR UPDATE', [(int) $id])
-                ->getRowArray();
-            if (!$fila) {
-                $mensaje = 'El producto no existe';
-                return false;
-            }
-            $anterior = (int) $fila['stock'];
-            if ($cantidad > $anterior) {
-                $mensaje = 'Stock insuficiente (disponible: ' . $anterior . ')';
-                return false;
-            }
-            $this->productos->update($id, ['stock' => $anterior - $cantidad]);
-            // El precio sale de la base, no del navegador
-            return $this->movimientos->registrar((int) $id, (int) session()->get('id'), 'venta',
-                -$cantidad, $anterior, 'Venta', $fila['precio']);
-        });
-
-        if (!$ok) {
-            return $this->response->setJSON(['exito' => false, 'mensaje' => $mensaje ?? 'No se pudo registrar la venta']);
-        }
-        return $this->response->setJSON(['exito' => true, 'mensaje' => 'Venta registrada']);
-    }
-
     public function borrar($id) {
         if (empty($this->productos->find($id))) {
             return $this->response->setJSON(['exito' => false, 'mensaje' => 'El producto no existe']);

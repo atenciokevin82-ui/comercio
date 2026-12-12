@@ -165,7 +165,7 @@ $(document).ready(function () {
         });
     });
 
-//------------------------------------------------------------------------------------------------//
+//---------------------------IA---------------------------------------------------------------------//
     // Registrar venta (salida de stock)
     let idVenta = null;
     let precioCent = 0;   // en centavos enteros, para no arrastrar errores de decimales
