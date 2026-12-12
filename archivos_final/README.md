@@ -107,23 +107,6 @@ inicial. Para corregir el stock después, usar el botón de ajuste (flechas arri
 6. **Reportes → Stock bajo:** productos que hay que reponer.
 
 
-## Estructura del proyecto
-
-```
-comercio/
-├── app/
-│   ├── Controllers/   Login, Categorias, Productos, Ventas, Movimientos, Reportes
-│   ├── Filters/       AuthFilter (exige sesión iniciada)
-│   ├── Models/        un modelo por tabla
-│   ├── Views/         header, footer, página 404 y una carpeta por pantalla
-│   └── Config/        Routes.php y Filters.php
-├── database/          comercio.sql (estructura y datos de prueba)
-├── docs/              capturas de pantalla
-└── public/
-    ├── assets/js/     JavaScript propio (comun.js y un archivo por pantalla)
-    └── vendor/        librerías de frontend de terceros
-```
-
 ## Limitaciones y mejoras futuras
 
 - No hay roles para los usuarios, solo usuarios.
@@ -137,8 +120,7 @@ comercio/
 
 Parte del código fue desarrollada con asistencia de IA (Claude, de Anthropic). Los bloques generados con asistencia están indicados con comentarios `[IA]` en el código.
 
-- **Conversación con la IA:** [COMPLETAR: link a la conversación]
-- **Porcentaje estimado del código escrito con IA:** [COMPLETAR]
+- Conversación con la IA: https://claude.ai/share/7195215f-5883-4a29-8f99-c17195b15e10
 
 ## Licencia
 
@@ -152,3 +134,4 @@ Distribuido bajo la licencia **MIT**. Ver el archivo [LICENSE](LICENSE). Se perm
 - [jQuery](https://jquery.com/) — licencia MIT
 - [DataTables](https://datatables.net/) — licencia MIT
 - [Font Awesome Free](https://fontawesome.com/) — íconos CC BY 4.0, fuentes SIL OFL 1.1, código MIT
+- [vista de ventas js para registrarlas] (https://claude.ai/share/7195215f-5883-4a29-8f99-c17195b15e10)

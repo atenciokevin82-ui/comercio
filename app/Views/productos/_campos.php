@@ -9,7 +9,7 @@
         <label for="codigo_barras" class="form-label fw-bold">Código de barras</label>
         <input class="form-control" type="text" id="codigo_barras" name="codigo_barras" maxlength="30"
                value="<?= esc($p['codigo_barras'] ?? '', 'attr') ?>" required autofocus>
-        <small class="text-muted">Escanea el código o escribelo.</small>
+        <small class="text-muted">Escanea o escribe el código.</small>
     </div>
     <div class="col-md-6 mb-3">
         <label for="denominacion" class="form-label fw-bold">Denominación</label>
