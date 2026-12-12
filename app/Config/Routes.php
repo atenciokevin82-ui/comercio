@@ -42,13 +42,9 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->post('productos/recuperacion/(:num)', 'Productos::recuperacion/$1');
     $routes->get('productos/api', 'Productos::api_productos');
     $routes->get('productos/api2', 'Productos::api_productos_borrados');
+    $routes->post('productos/registrar-venta/(:num)', 'Productos::registrarVenta/$1');
 
-    // Venta
-    $routes->get('ventas', 'Ventas::index');
-    $routes->get('ventas/producto/(:segment)', 'Ventas::buscarProducto/$1');  // por código de barras
-    $routes->post('ventas/confirmar', 'Ventas::confirmar');
-
-    // Historial de movimientos de stock (molde: Actividad)
+    // Historial de movimientos de stock
     $routes->get('movimientos', 'Movimientos::index');
     $routes->get('movimientos/api', 'Movimientos::api_movimientos');
 

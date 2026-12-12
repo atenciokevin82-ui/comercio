@@ -36,7 +36,7 @@
 <?php
 // Scripts propios: comun.js siempre primero; los demás se cargan solo si el archivo existe,
 $scriptsPropios = ['comun.js', 'contrasenia.js', 'login.js', 'categorias.js',
-                   'productos.js', 'ventas.js', 'movimientos.js', 'reportes.js','usuarios.js'];
+                   'productos.js', 'movimientos.js', 'reportes.js','usuarios.js'];
 foreach ($scriptsPropios as $archivo):
     $ruta = FCPATH . 'assets/js/' . $archivo;
     if (is_file($ruta)): ?>

@@ -23,7 +23,7 @@ class Movimientos extends BaseController {
         $filas = $this->movimientos
             ->select('movimientosStock.id, movimientosStock.fecha, movimientosStock.tipo, movimientosStock.cantidad,
                       movimientosStock.stock_anterior, movimientosStock.stock_nuevo, movimientosStock.motivo,
-                      movimientosStock.id_venta, productos.denominacion AS producto, productos.codigo_barras,
+                      movimientosStock.precio_unitario, productos.denominacion AS producto, productos.codigo_barras,
                       usuarios.denominacion AS usuario')
             ->join('productos', 'productos.id = movimientosStock.id_producto')
             ->join('usuarios', 'usuarios.id = movimientosStock.id_usuario')

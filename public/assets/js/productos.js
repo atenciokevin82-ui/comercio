@@ -29,6 +29,9 @@ $(document).ready(function () {
                         </td>
                         <td class="text-center">${p.stock_minimo}</td>
                         <td class="text-center">
+                            <button type="button" class="btn btn-success btn-vender-prd"
+                                    data-id="${p.id}" data-stock="${p.stock}" data-precio="${p.precio}" data-nombre="${escapar(p.denominacion)}"
+                                    title="Registrar venta"><i class="bi bi-cart-check"></i></button>
                             <button type="button" class="btn btn-warning btn-ajustar-prd"
                                     data-id="${p.id}" data-stock="${p.stock}" data-nombre="${escapar(p.denominacion)}"
                                     title="Ajustar stock"><i class="bi bi-arrow-down-up"></i></button>
@@ -151,6 +154,54 @@ $(document).ready(function () {
             success: function (response) {
                 if (response.exito) {
                     bootstrap.Modal.getInstance(document.getElementById('modalAjusteStock')).hide();
+                    mensajes(response.mensaje);
+                    rellenarTabla();
+                } else {
+                    mensajes(response.mensaje, 'warning');
+                }
+            },
+            error: errorAjax,
+            complete: function () { boton.prop('disabled', false); }
+        });
+    });
+
+//------------------------------------------------------------------------------------------------//
+    // Registrar venta (salida de stock)
+    let idVenta = null;
+    let precioCent = 0;   // en centavos enteros, para no arrastrar errores de decimales
+
+    function actualizarTotalVenta() {
+        const cantidad = parseInt($('#ventaCantidad').val(), 10) || 0;
+        $('#ventaTotal').text(moneda.format(precioCent * cantidad / 100));
+    }
+
+    $(document).on('click', '.btn-vender-prd', function () {
+        idVenta = $(this).data('id');
+        precioCent = Math.round(Number($(this).data('precio')) * 100);
+        $('#ventaNombre').text($(this).data('nombre'));
+        $('#ventaStock').text($(this).data('stock'));
+        $('#ventaCantidad').val(1).attr('max', $(this).data('stock'));
+        actualizarTotalVenta();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('modalVentaPRD')).show();
+    });
+
+    $('#ventaCantidad').on('input', actualizarTotalVenta);
+
+    $('#modalVentaPRD').on('shown.bs.modal', function () {
+        $('#ventaCantidad').trigger('select');
+    });
+
+    $('#formVentaPRD').on('submit', function (e) {
+        e.preventDefault();
+        const boton = $(this).find('button[type="submit"]').prop('disabled', true);   // evita doble envío
+        $.ajax({
+            url: BASE + 'productos/registrar-venta/' + idVenta,
+            method: 'POST',
+            data: {cantidad: $('#ventaCantidad').val()},
+            dataType: 'json',
+            success: function (response) {
+                if (response.exito) {
+                    bootstrap.Modal.getInstance(document.getElementById('modalVentaPRD')).hide();
                     mensajes(response.mensaje);
                     rellenarTabla();
                 } else {

@@ -24,7 +24,7 @@
                     <th class="text-center">Stock anterior</th>
                     <th class="text-center">Stock nuevo</th>
                     <th class="text-center">Motivo</th>
-                    <th class="text-center">Venta</th>
+                    <th class="text-center">Precio unit.</th>
                 </tr>
             </thead>
             <tbody id="bodyTablaMOV"></tbody>

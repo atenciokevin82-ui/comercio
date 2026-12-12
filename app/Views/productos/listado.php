@@ -58,6 +58,31 @@
         </form>
     </div>
 </div>
+<!-- Modal: registrar venta -->
+<div class="modal fade" id="modalVentaPRD" tabindex="-1" aria-labelledby="tituloVentaPRD" aria-hidden="true">
+    <div class="modal-dialog">
+        <form class="modal-content" id="formVentaPRD">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="tituloVentaPRD">Registrar venta</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong id="ventaNombre"></strong><br>Stock actual: <span id="ventaStock"></span></p>
+                <div class="mb-3">
+                    <label for="ventaCantidad" class="form-label">Cantidad</label>
+                    <input type="number" class="form-control" id="ventaCantidad" min="1" step="1" required>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span>Total</span><strong id="ventaTotal"></strong>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-success">Registrar venta</button>
+            </div>
+        </form>
+    </div>
+</div>
 
 <!-- Modal: borrar -->
 <div class="modal fade" id="modalBorradoPRD" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="tituloBorradoPRD" aria-hidden="true">

@@ -12,7 +12,7 @@ class Login extends BaseController {
     public function index() {
         // Si ya hay sesión
         if (session()->has('id')) {
-            return redirect()->to(base_url('ventas'));
+            return redirect()->to(base_url('productos'));
         }
         echo view('header', ['titulo' => 'Ingreso']);
         echo view('logueo/registro');                   // el formulario
@@ -43,7 +43,7 @@ class Login extends BaseController {
         return $this->response->setJSON([
             'exito' => true,
             'mensaje' => 'Bienvenido',
-            'redirigir' => base_url('ventas')
+            'redirigir' => base_url('productos')
         ]);
     }
 

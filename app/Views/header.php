@@ -44,11 +44,6 @@ $seg2 = $segmentos[1] ?? '';
                 <i class="fas fa-fw fa-box"></i><span>Productos</span>
             </a>
         </li>
-        <li class="nav-item <?= $seg1 === 'ventas' ? 'active' : '' ?>">
-            <a class="nav-link" href="<?= base_url('ventas') ?>">
-                <i class="fas fa-fw fa-cash-register"></i><span>Venta</span>
-            </a>
-        </li>
         <li class="nav-item <?= $seg1 === 'movimientos' ? 'active' : '' ?>">
             <a class="nav-link" href="<?= base_url('movimientos') ?>">
                 <i class="fas fa-fw fa-exchange-alt"></i><span>Movimientos de stock</span>

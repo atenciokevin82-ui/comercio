@@ -8,6 +8,8 @@ $(document).ready(function () {
         ajuste: ['Ajuste', 'bg-warning text-dark']
     };
 
+    const moneda = new Intl.NumberFormat('es-AR', {style: 'currency', currency: 'ARS'});
+
     $.ajax({
         url: BASE + 'movimientos/api',
         method: 'GET',
@@ -16,9 +18,9 @@ $(document).ready(function () {
             let filas = '';
             response.movimientos.forEach(m => {
                 const cantidad = Number(m.cantidad);
-                const tipo = tipos[m.tipo] || [m.tipo, 'bg-secondary'];
+                const tipo = tipos[m.tipo] || [escapar(m.tipo), 'bg-secondary'];
                 filas += `<tr>
-                    <td class="text-center" data-order="${escapar(m.fecha_iso)}">${m.fecha}</td>
+                    <td class="text-center" data-order="${escapar(m.fecha_iso)}">${escapar(m.fecha)}</td>
                     <td class="text-center">${escapar(m.usuario)}</td>
                     <td class="text-center">${escapar(m.producto)}</td>
                     <td class="text-center">${escapar(m.codigo_barras)}</td>
@@ -29,7 +31,7 @@ $(document).ready(function () {
                     <td class="text-center">${m.stock_anterior}</td>
                     <td class="text-center">${m.stock_nuevo}</td>
                     <td class="text-center">${escapar(m.motivo)}</td>
-                    <td class="text-center">${m.id_venta ? '#' + m.id_venta : ''}</td>
+                    <td class="text-center" data-order="${m.precio_unitario ?? 0}">${m.precio_unitario != null ? moneda.format(m.precio_unitario) : ''}</td>
                 </tr>`;
             });
             pintarTabla('#tablaMOV', '#bodyTablaMOV', filas);
