@@ -8,28 +8,30 @@ $(document).ready(function(){
             denominacion : $('#denominacion').val(),
             password : $('#password').val(),
         }
-        $.ajax({
-            url: BASE + 'login/validacion',
+       $.ajax({
+            url: BASE + 'login/validacion',   // ruta del controlador que valida el login
             method: 'POST',
             data: dato,
-            dataType: 'json',
+            dataType: 'json',                 // esperamos una respuesta en formato JSON
+
+            // Se ejecuta cuando el servidor responde
             success: function(response) {
                 if (response.exito){
-                    //guardo el mensaje del servidor para mostrarlo ya estando en la ruta siguiente
+                    // Guardamos el mensaje para mostrarlo en la página siguiente
                     sessionStorage.setItem('mensajeLogin', response.mensaje);
-                    $('#formularioIngreso')[0].reset();//limpia formulario
-                    window.location.href = (response.redirigir);//redirige al toque, sin esperar
+                    // Login correcto: ahora sí limpiamos el formulario
+                    $('#formularioIngreso')[0].reset();
+                    // Redirigimos a la página que indica el servidor
+                    window.location.href = (response.redirigir);
                 }else{
                     mensajes('Error: ' + response.mensaje, 'error');
                 }
             },
-            error: function(){//si existiese un error en el servidor podria verse un mensaje de error
-                $('#formularioIngreso')[0].reset();
+
+            // Se ejecuta solo si falla la comunicación con el servidor
+            error: function(){
                 mensajes('Error en el servidor','error'); 
-            },
-            complete: function(){//siempre limpia por defecto en carga
-                $('#formularioIngreso')[0].reset();
-            } 
+            }
         });
     });
 
