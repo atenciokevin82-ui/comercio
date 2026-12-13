@@ -16,6 +16,7 @@ $(document).ready(function () {
             success: function (response) {
                 let filas = '';
                 response.categorias.forEach(cat => {
+////traer datos
                     filas += `<tr>
                         <td class="text-center">${cat.id}</td>
                         <td class="text-center">${escapar(cat.denominacion)}</td>
@@ -76,6 +77,7 @@ $(document).ready(function () {
         $.ajax({
             url: BASE + 'categorias/insertar',
             method: 'POST',
+/////datos
             data: {denominacion: $('#denominacion').val()},
             dataType: 'json',
             success: function (response) {
@@ -99,6 +101,7 @@ $(document).ready(function () {
         $.ajax({
             url: BASE + 'categorias/actualizar/' + $(this).data('id'),
             method: 'POST',
+////datos
             data: {denominacion: $('#denominacion').val()},
             dataType: 'json',
             success: function (response) {
