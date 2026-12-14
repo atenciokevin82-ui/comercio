@@ -9,7 +9,7 @@ class ProductosModel extends Model {
     protected $returnType = 'array';
     protected $useSoftDeletes = true;
     protected $allowedFields = ['codigo_barras', 'denominacion', 'id_categoria', 'precio',
-                                'stock', 'stock_minimo', 'fecha_baja'];
+                                'stock', 'stock_minimo', 'fecha_baja','id_usuario'];
     protected $dateFormat = 'datetime';
     protected $useTimestamps = true;
     protected $createdField = 'fecha_alta';

@@ -120,7 +120,7 @@ class Productos extends BaseController {
 
         $idProducto = 0;
         $ok = $this->enTransaccion(function () use ($datos, $stock, &$idProducto) {
-            $idProducto = (int) $this->productos->insert($datos + ['stock' => $stock], true);
+            $idProducto = (int) $this->productos->insert($datos + ['stock' => $stock, 'id_usuario' => session()->get('id')], true);
             if (!$idProducto) {
                 return false;
             }

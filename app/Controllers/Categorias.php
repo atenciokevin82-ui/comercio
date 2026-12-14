@@ -91,7 +91,10 @@ class Categorias extends BaseController
                 ]);
             }
 //////guardado
-            $id = $this->categorias->insert(['denominacion' => $denominacion], true);
+            $id = $this->categorias->insert([
+                'denominacion' => $denominacion,
+                'id_usuario' => session()->get('id')
+            ], true);
             return $this->response->setJSON(['exito' => true, 'id' => $id, 'mensaje' => 'Categoría guardada con éxito']);
         }
     //funcion actualizar
@@ -107,7 +110,7 @@ class Categorias extends BaseController
                 return $this->response->setJSON(['exito' => false, 'mensaje' => $error]);
             }
 
-            // ¿Hay OTRA categoría (id distinto) con ese nombre, activa o borrada?
+            // Hay OTRA categoría (id distinto) con ese nombre, activa o borrada?
             $otra = $this->categorias->where('denominacion', $denominacion)->where('id !=', $id)->withDeleted()->first();
             if ($otra) {
                 $enPapelera = !empty($otra['fecha_baja']);

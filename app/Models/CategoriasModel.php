@@ -8,7 +8,7 @@ class CategoriasModel extends Model {
     protected $useAutoIncrement = true;
     protected $returnType = 'array';
     protected $useSoftDeletes = true;
-    protected $allowedFields = ['denominacion', 'fecha_baja'];
+    protected $allowedFields = ['denominacion', 'fecha_baja','id_usuario'];
     protected $dateFormat = 'datetime';
     protected $useTimestamps = true;
     protected $createdField = 'fecha_alta';

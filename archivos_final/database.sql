@@ -11,22 +11,10 @@
 
 -- Instalación de la base de datos `comercio` (MariaDB / MySQL)
 
-CREATE DATABASE IF NOT EXISTS `comercio`
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-
+CREATE DATABASE IF NOT EXISTS `comercio` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE `comercio`;
 
-SET NAMES utf8mb4;
-
-CREATE TABLE IF NOT EXISTS `categorias` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `denominacion` varchar(50) NOT NULL,
-  `fecha_alta` datetime DEFAULT NULL,
-  `fecha_edicion` datetime DEFAULT NULL,
-  `fecha_baja` datetime DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `denominacion` (`denominacion`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+-- ---------- Tablas ----------
 
 CREATE TABLE IF NOT EXISTS `usuarios` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -40,11 +28,25 @@ CREATE TABLE IF NOT EXISTS `usuarios` (
   UNIQUE KEY `denominacion` (`denominacion`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE IF NOT EXISTS `categorias` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `denominacion` varchar(50) NOT NULL,
+  `id_usuario` int(11) DEFAULT NULL,
+  `fecha_alta` datetime DEFAULT NULL,
+  `fecha_edicion` datetime DEFAULT NULL,
+  `fecha_baja` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `denominacion` (`denominacion`),
+  KEY `id_usuario` (`id_usuario`),
+  CONSTRAINT `categorias_ibfk_1` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 CREATE TABLE IF NOT EXISTS `productos` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `codigo_barras` varchar(30) NOT NULL,
   `denominacion` varchar(100) NOT NULL,
   `id_categoria` int(11) NOT NULL,
+  `id_usuario` int(11) DEFAULT NULL,
   `precio` decimal(10,2) NOT NULL,
   `stock` int(11) NOT NULL DEFAULT 0,
   `stock_minimo` int(11) NOT NULL DEFAULT 0,
@@ -54,7 +56,9 @@ CREATE TABLE IF NOT EXISTS `productos` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `codigo_barras` (`codigo_barras`),
   KEY `id_categoria` (`id_categoria`),
-  CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`id_categoria`) REFERENCES `categorias` (`id`)
+  KEY `id_usuario` (`id_usuario`),
+  CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`id_categoria`) REFERENCES `categorias` (`id`),
+  CONSTRAINT `productos_ibfk_2` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 CREATE TABLE IF NOT EXISTS `movimientosstock` (
